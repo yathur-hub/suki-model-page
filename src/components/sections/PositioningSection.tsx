@@ -1,0 +1,21 @@
+import React from "react";
+import Container from "../ui/Container";
+
+export const PositioningSection: React.FC = () => {
+  return (
+    <section className="bg-bone py-16 md:py-24">
+      <Container>
+        <div className="max-w-[800px] mx-auto text-center space-y-5">
+          <h2 className="text-2xl md:text-3.5xl font-heading font-medium text-ink leading-[1.15]">
+            Zwischen Studio, Strasse und Landschaft zuhause.
+          </h2>
+          <p className="text-base md:text-[18px] font-body font-normal text-ink/80 leading-[1.6]">
+            Ob urbanes Studio-Setting, ruhiges Lifestyle-Interieur oder natürliche Aussenaufnahme &ndash; Sukarsan bewegt sich glaubwürdig zwischen unterschiedlichen visuellen Welten. Diese Vielseitigkeit macht ihn für ein breites Spektrum an Commercial-, Fashion- und Lifestyle-Projekten einsetzbar.
+          </p>
+        </div>
+      </Container>
+    </section>
+  );
+};
+
+export default PositioningSection;

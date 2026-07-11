@@ -1,0 +1,6 @@
+{
+  "name": "Sukarsan Kathirgamanathan Portfolio",
+  "description": "Official modeling and lifestyle portfolio website of Sukarsan Kathirgamanathan, featuring professional photography, modeling details, and booking information.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
