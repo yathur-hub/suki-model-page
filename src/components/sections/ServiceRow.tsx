@@ -6,6 +6,7 @@ export interface ServiceRowProps {
   title: string;
   description: string;
   imageRight?: boolean;
+  imagePosition?: string;
 }
 
 export const ServiceRow: React.FC<ServiceRowProps> = ({
@@ -13,8 +14,13 @@ export const ServiceRow: React.FC<ServiceRowProps> = ({
   title,
   description,
   imageRight = false,
+  imagePosition,
 }) => {
   const imgData = getImageByKey(imageKey);
+
+  // Default to object-top for portrait photos to prevent cutting off heads, and object-center for landscape
+  const defaultPosition = imgData.orientation === "portrait" ? "object-top" : "object-center";
+  const positionClass = imagePosition || defaultPosition;
 
   return (
     <div className={`grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center py-10 md:py-14`}>
@@ -24,7 +30,7 @@ export const ServiceRow: React.FC<ServiceRowProps> = ({
           src={imgData.src}
           alt={imgData.alt}
           loading="lazy"
-          className="w-full h-full object-cover"
+          className={`w-full h-full object-cover ${positionClass}`}
         />
       </div>
 

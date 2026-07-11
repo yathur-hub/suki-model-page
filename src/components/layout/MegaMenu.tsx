@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { NavLink, useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { getImageByKey } from "../../assets/images/imageManifest";
+import { usePrefersReducedMotion } from "./PageTransition";
 
 interface MegaMenuProps {
   isOpen: boolean;
@@ -11,6 +12,7 @@ interface MegaMenuProps {
 export const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
   const menuRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = usePrefersReducedMotion();
 
   // Retrieve an elegant editorial portrait for the visual highlight card
   const featuredPortrait = getImageByKey("portrait-editorial-01");
@@ -116,9 +118,9 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onClose }) => {
             
             {/* COLUMN 1: Editorial Highlight Image (Lg: 4/12 width) - Hidden on Mobile */}
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: prefersReduced ? 0 : 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.4 }}
+              transition={{ delay: prefersReduced ? 0 : 0.1, duration: prefersReduced ? 0.05 : 0.4 }}
               className="hidden lg:block lg:col-span-4 space-y-4"
             >
               <div className="relative group aspect-[3/4] overflow-hidden border border-taupe/30 bg-ink/50">
@@ -146,9 +148,9 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onClose }) => {
                 {navItems.map((item, idx) => (
                   <motion.li
                     key={item.path}
-                    initial={{ opacity: 0, x: -15 }}
+                    initial={{ opacity: 0, x: prefersReduced ? 0 : -15 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.05 * idx + 0.1, duration: 0.3 }}
+                    transition={{ delay: prefersReduced ? 0 : 0.05 * idx + 0.1, duration: prefersReduced ? 0.05 : 0.3 }}
                   >
                     <NavLink
                       to={item.path}
@@ -178,9 +180,9 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onClose }) => {
 
             {/* COLUMN 3: Quick Stats & Booking (Lg: 3/12 width) */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: prefersReduced ? 0 : 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.4 }}
+              transition={{ delay: prefersReduced ? 0 : 0.4, duration: prefersReduced ? 0.05 : 0.4 }}
               className="col-span-1 lg:col-span-3 space-y-8"
             >
               {/* Quick Metrics */}
