@@ -2,14 +2,15 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
+import { ScrollReveal } from "../ui/ScrollReveal";
 
 export const ServicesSection: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="bg-bone py-16 md:py-24">
+    <section className="bg-bone py-16 md:py-24 overflow-hidden">
       <Container>
-        <div className="max-w-2xl mx-auto text-center space-y-8">
+        <ScrollReveal variant="fade-up" duration={0.7} className="max-w-2xl mx-auto text-center space-y-8">
           <h2 className="text-2xl md:text-3xl font-heading font-medium text-ink leading-[1.15]">
             Foto-Modeling für Ihre nächste Produktion.
           </h2>
@@ -26,7 +27,7 @@ export const ServicesSection: React.FC = () => {
               Projekt besprechen
             </Button>
           </div>
-        </div>
+        </ScrollReveal>
       </Container>
     </section>
   );

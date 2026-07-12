@@ -7,6 +7,7 @@ import SectionHeading from "../components/ui/SectionHeading";
 import Button from "../components/ui/Button";
 import Badge from "../components/ui/Badge";
 import Lightbox from "../components/ui/Lightbox";
+import ProjectFinderSection from "../components/sections/ProjectFinderSection";
 
 // Category mappings as requested
 export const categoryFilterMap: Record<string, "commercial" | "fashion" | "outdoor"> = {
@@ -164,16 +165,11 @@ export default function PortfolioPage() {
           </div>
         )}
 
-        {/* 3.7 CTA nach der Galerie */}
-        <div className="flex flex-col sm:flex-row justify-center gap-4 pt-10 border-t border-stone/50">
-          <Button variant="primary" onClick={() => navigate("/kontakt")}>
-            Verfügbarkeit anfragen
-          </Button>
-          <Button variant="secondary" onClick={() => navigate("/modeldaten")}>
-            Sedcard ansehen
-          </Button>
-        </div>
       </Container>
+
+      <div className="mt-16">
+        <ProjectFinderSection />
+      </div>
 
       {/* 3.5 Lightbox Modal Overlay */}
       {lightboxIndex !== null && filteredImages[lightboxIndex] && (

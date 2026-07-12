@@ -3,27 +3,31 @@ import { useNavigate } from "react-router-dom";
 import { getImageByKey } from "../../assets/images/imageManifest";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
+import { ScrollRevealContainer, ScrollRevealItem } from "../ui/ScrollReveal";
 
 export const AboutTeaserSection: React.FC = () => {
   const navigate = useNavigate();
   const teaserImage = getImageByKey("portrait-editorial-01");
 
   return (
-    <section className="bg-bone py-16 md:py-24">
+    <section className="bg-bone py-16 md:py-24 overflow-hidden">
       <Container>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          {/* Left Column: Image */}
-          <div className="aspect-[3/4] overflow-hidden rounded-xl bg-stone max-w-md mx-auto w-full">
+        <ScrollRevealContainer
+          staggerDelay={0.12}
+          className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
+        >
+          {/* Left Column: Image with scale effect */}
+          <ScrollRevealItem variant="scale" duration={0.8} className="aspect-[3/4] overflow-hidden rounded-xl bg-stone max-w-md mx-auto w-full">
             <img
               src={teaserImage.src}
               alt={teaserImage.alt}
               loading="lazy"
               className="w-full h-full object-cover"
             />
-          </div>
+          </ScrollRevealItem>
 
-          {/* Right Column: Text Content */}
-          <div className="space-y-6 text-left">
+          {/* Right Column: Text Content with fade-up */}
+          <ScrollRevealItem variant="fade-up" duration={0.7} className="space-y-6 text-left">
             <div>
               <span className="block text-[13px] font-body font-medium uppercase tracking-[0.08em] text-caramel mb-2">
                 Über mich
@@ -46,8 +50,8 @@ export const AboutTeaserSection: React.FC = () => {
                 Mehr über mich &rarr;
               </Button>
             </div>
-          </div>
-        </div>
+          </ScrollRevealItem>
+        </ScrollRevealContainer>
       </Container>
     </section>
   );

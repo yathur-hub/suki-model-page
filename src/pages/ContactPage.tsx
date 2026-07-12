@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import Seo from "../components/ui/Seo";
 import Container from "../components/ui/Container";
 import SectionHeading from "../components/ui/SectionHeading";
@@ -54,7 +54,20 @@ async function submitContactForm(data: ContactFormData, file: File | null): Prom
 
 export default function ContactPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [formData, setFormData] = useState<ContactFormData>(initialFormState);
+
+  useEffect(() => {
+    if (location.state) {
+      const state = location.state as { projectType?: string; message?: string };
+      setFormData((prev) => ({
+        ...prev,
+        projectType: state.projectType || prev.projectType,
+        message: state.message || prev.message,
+      }));
+    }
+  }, [location.state]);
+
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormData, string>>>({});
   
   // File Upload State

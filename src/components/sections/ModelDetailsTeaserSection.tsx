@@ -2,14 +2,15 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import Container from "../ui/Container";
 import Button from "../ui/Button";
+import { ScrollReveal } from "../ui/ScrollReveal";
 
 export const ModelDetailsTeaserSection: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="bg-stone py-16 md:py-24">
+    <section className="bg-stone py-16 md:py-24 overflow-hidden">
       <Container>
-        <div className="max-w-2xl mx-auto text-center space-y-6">
+        <ScrollReveal variant="fade-up" duration={0.7} className="max-w-2xl mx-auto text-center space-y-6">
           <div>
             <span className="block text-[13px] font-body font-medium uppercase tracking-[0.08em] text-caramel mb-2">
               Modeldaten
@@ -27,14 +28,22 @@ export const ModelDetailsTeaserSection: React.FC = () => {
               Modeldaten ansehen
             </Button>
             
-            <Button
-              variant="primary"
-              onClick={() => navigate("/modeldaten")}
+            <a
+              href="https://github.com/yathur-hub/sukarsan-Model-bilder/raw/main/Sukarsan_Kathirgamanathan_Sedcard_Digital.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Sukarsan_Kathirgamanathan_Sedcard_Digital.pdf"
+              className="inline-block"
             >
-              Sedcard herunterladen
-            </Button>
+              <Button
+                variant="primary"
+                className="w-full sm:w-auto"
+              >
+                Sedcard herunterladen
+              </Button>
+            </a>
           </div>
-        </div>
+        </ScrollReveal>
       </Container>
     </section>
   );

@@ -10,7 +10,7 @@ import WorkStyleSection from "../components/sections/WorkStyleSection";
 import TrustElementsSection from "../components/sections/TrustElementsSection";
 import AboutTeaserSection from "../components/sections/AboutTeaserSection";
 import ModelDetailsTeaserSection from "../components/sections/ModelDetailsTeaserSection";
-import ContactCTASection from "../components/sections/ContactCTASection";
+import ProjectFinderSection from "../components/sections/ProjectFinderSection";
 
 export default function HomePage() {
   const schemaData = {
@@ -69,8 +69,8 @@ export default function HomePage() {
       {/* 3.10 Modeldaten-Teaser (bg-stone background section) */}
       <ModelDetailsTeaserSection />
 
-      {/* 3.11 Kontakt-CTA (Abschlusssektion) */}
-      <ContactCTASection />
+      {/* 3.11 Interaktiver Projekt-Finder (Abschlusssektion) */}
+      <ProjectFinderSection />
     </div>
   );
 }

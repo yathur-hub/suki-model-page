@@ -1,13 +1,17 @@
 import React from "react";
 import Container from "../ui/Container";
+import { ScrollRevealContainer, ScrollRevealItem } from "../ui/ScrollReveal";
 
 export const TrustElementsSection: React.FC = () => {
   return (
-    <section className="bg-bone py-8 border-t border-b border-stone/50">
+    <section className="bg-bone py-8 border-t border-b border-stone/50 overflow-hidden">
       <Container>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 justify-items-center text-center">
+        <ScrollRevealContainer
+          staggerDelay={0.1}
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 justify-items-center text-center"
+        >
           {/* Point 1 */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 max-w-[320px]">
+          <ScrollRevealItem variant="fade-up" className="flex flex-col sm:flex-row items-center gap-3 max-w-[320px]">
             <div className="w-10 h-10 rounded-full bg-taupe/10 flex items-center justify-center text-umber shrink-0">
               {/* Checkmark Icon */}
               <svg
@@ -27,10 +31,10 @@ export const TrustElementsSection: React.FC = () => {
             <span className="font-body text-sm font-medium text-ink/90 text-center sm:text-left">
               Vollständige, bestätigte Modeldaten
             </span>
-          </div>
+          </ScrollRevealItem>
 
           {/* Point 2 */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 max-w-[320px]">
+          <ScrollRevealItem variant="fade-up" className="flex flex-col sm:flex-row items-center gap-3 max-w-[320px]">
             <div className="w-10 h-10 rounded-full bg-taupe/10 flex items-center justify-center text-umber shrink-0">
               {/* User/Person Icon */}
               <svg
@@ -51,10 +55,10 @@ export const TrustElementsSection: React.FC = () => {
             <span className="font-body text-sm font-medium text-ink/90 text-center sm:text-left">
               Direkter persönlicher Kontakt
             </span>
-          </div>
+          </ScrollRevealItem>
 
           {/* Point 3 */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 max-w-[320px]">
+          <ScrollRevealItem variant="fade-up" className="flex flex-col sm:flex-row items-center gap-3 max-w-[320px]">
             <div className="w-10 h-10 rounded-full bg-taupe/10 flex items-center justify-center text-umber shrink-0">
               {/* Pin Icon */}
               <svg
@@ -75,8 +79,8 @@ export const TrustElementsSection: React.FC = () => {
             <span className="font-body text-sm font-medium text-ink/90 text-center sm:text-left">
               Standort Bern, Anfragen willkommen
             </span>
-          </div>
-        </div>
+          </ScrollRevealItem>
+        </ScrollRevealContainer>
       </Container>
     </section>
   );

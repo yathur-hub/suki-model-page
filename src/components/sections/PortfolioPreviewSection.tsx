@@ -4,6 +4,7 @@ import { getImageByKey } from "../../assets/images/imageManifest";
 import Container from "../ui/Container";
 import SectionHeading from "../ui/SectionHeading";
 import Button from "../ui/Button";
+import { ScrollReveal, ScrollRevealContainer, ScrollRevealItem } from "../ui/ScrollReveal";
 
 export const PortfolioPreviewSection: React.FC = () => {
   const navigate = useNavigate();
@@ -20,37 +21,47 @@ export const PortfolioPreviewSection: React.FC = () => {
   const images = previewKeys.map((key) => getImageByKey(key));
 
   return (
-    <section className="bg-bone py-16 md:py-24">
+    <section className="bg-bone py-16 md:py-24 overflow-hidden">
       <Container className="space-y-12">
-        <SectionHeading
-          eyebrow="Portfolio"
-          headline="Ein Ausschnitt aus dem Portfolio."
-          align="center"
-        />
+        <ScrollReveal variant="fade-up" duration={0.6}>
+          <SectionHeading
+            eyebrow="Portfolio"
+            headline="Ein Ausschnitt aus dem Portfolio."
+            align="center"
+          />
+        </ScrollReveal>
 
-        {/* 6-Image Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        {/* 6-Image Grid with stagger effect */}
+        <ScrollRevealContainer
+          staggerDelay={0.08}
+          className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
+        >
           {images.map((img) => (
-            <div key={img.key} className="relative aspect-[4/5] overflow-hidden rounded-xl bg-stone">
+            <ScrollRevealItem
+              key={img.key}
+              variant="scale"
+              duration={0.7}
+              className="relative aspect-[4/5] overflow-hidden rounded-xl bg-stone"
+            >
               <img
                 src={img.src}
                 alt={img.alt}
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]"
               />
-            </div>
+            </ScrollRevealItem>
           ))}
-        </div>
+        </ScrollRevealContainer>
 
         {/* Centered CTA */}
-        <div className="text-center pt-4">
+        <ScrollReveal variant="fade-up" delay={0.2} duration={0.6} className="text-center pt-4">
           <Button
             variant="secondary"
             onClick={() => navigate("/portfolio")}
           >
             Vollständiges Portfolio ansehen
           </Button>
-        </div>
+        </ScrollReveal>
       </Container>
     </section>
   );

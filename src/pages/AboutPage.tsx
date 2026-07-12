@@ -7,6 +7,8 @@ import Container from "../components/ui/Container";
 import SectionHeading from "../components/ui/SectionHeading";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
+import ProjectFinderSection from "../components/sections/ProjectFinderSection";
+import ValuesSection from "../components/sections/ValuesSection";
 
 export default function AboutPage() {
   const navigate = useNavigate();
@@ -67,19 +69,8 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* 3.3 Arbeitsverständnis */}
-      <section className="py-12 md:py-16 bg-bone border-t border-stone/30">
-        <Container>
-          <div className="max-w-2xl mx-auto text-left space-y-4">
-            <h2 className="text-2xl md:text-3xl font-heading font-medium text-ink leading-[1.15]">
-              Arbeitsverständnis
-            </h2>
-            <p className="text-base font-body text-ink/80 leading-[1.6]">
-              Zuverlässigkeit und Pünktlichkeit sind für mich selbstverständlich. Ich bereite mich auf jedes Shooting vor und bin offen für Regieanweisungen und Feedback am Set. Klare Kommunikation vor der Produktion &ndash; zu Ablauf, Erwartungen und Rahmenbedingungen &ndash; ist mir wichtig.
-            </p>
-          </div>
-        </Container>
-      </section>
+      {/* 3.3 Arbeitsverständnis & Werte */}
+      <ValuesSection />
 
       {/* 3.4 Modeldaten-Teaser */}
       <section className="py-12 md:py-16 bg-bone">
@@ -104,27 +95,8 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* 3.5 Abschluss-CTA */}
-      <section className="py-16 md:py-24 bg-bone border-t border-stone/30">
-        <Container>
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
-            <Button
-              variant="primary"
-              onClick={() => navigate("/kontakt")}
-              className="w-full sm:w-auto"
-            >
-              Verfügbarkeit anfragen
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => navigate("/modeldaten")}
-              className="w-full sm:w-auto"
-            >
-              Modeldaten ansehen
-            </Button>
-          </div>
-        </Container>
-      </section>
+      {/* 3.5 Interaktiver Projekt-Finder */}
+      <ProjectFinderSection />
     </div>
   );
 }

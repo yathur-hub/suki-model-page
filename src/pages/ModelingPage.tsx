@@ -6,6 +6,7 @@ import SectionHeading from "../components/ui/SectionHeading";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import ServiceRow from "../components/sections/ServiceRow";
+import ProjectFinderSection from "../components/sections/ProjectFinderSection";
 
 export default function ModelingPage() {
   const navigate = useNavigate();
@@ -120,27 +121,8 @@ export default function ModelingPage() {
         </Container>
       </section>
 
-      {/* 3.5 Abschluss-CTA */}
-      <section className="py-16 md:py-24 bg-bone">
-        <Container>
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
-            <Button
-              variant="primary"
-              onClick={() => navigate("/kontakt")}
-              className="w-full sm:w-auto"
-            >
-              Projekt besprechen
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => navigate("/portfolio")}
-              className="w-full sm:w-auto"
-            >
-              Portfolio ansehen
-            </Button>
-          </div>
-        </Container>
-      </section>
+      {/* 3.5 Interaktiver Projekt-Finder */}
+      <ProjectFinderSection />
     </div>
   );
 }

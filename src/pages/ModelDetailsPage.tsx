@@ -6,6 +6,7 @@ import SectionHeading from "../components/ui/SectionHeading";
 import Button from "../components/ui/Button";
 import Card from "../components/ui/Card";
 import { modelDetails } from "../data/modelDetails";
+import ProjectFinderSection from "../components/sections/ProjectFinderSection";
 
 export default function ModelDetailsPage() {
   const navigate = useNavigate();
@@ -89,10 +90,11 @@ export default function ModelDetailsPage() {
           </p>
           
           <div className="pt-2">
-            {/* TODO: Datei /public/assets/sedcard/sukarsan-kathirgamanathan-sedcard.pdf muss vor Launch bereitgestellt werden. */}
             <a
-              href="/assets/sedcard/sukarsan-kathirgamanathan-sedcard.pdf"
-              download="sukarsan-kathirgamanathan-sedcard.pdf"
+              href="https://github.com/yathur-hub/sukarsan-Model-bilder/raw/main/Sukarsan_Kathirgamanathan_Sedcard_Digital.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Sukarsan_Kathirgamanathan_Sedcard_Digital.pdf"
               className="inline-block"
             >
               <Button variant="primary">
@@ -102,17 +104,11 @@ export default function ModelDetailsPage() {
           </div>
         </Card>
 
-        {/* 3.4 Booking-CTA */}
-        <div className="text-center pt-6">
-          <Button
-            variant="secondary"
-            onClick={() => navigate("/kontakt")}
-            className="px-8"
-          >
-            Verfügbarkeit anfragen
-          </Button>
-        </div>
       </Container>
+
+      <div className="mt-16">
+        <ProjectFinderSection />
+      </div>
     </div>
   );
 }
